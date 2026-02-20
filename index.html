@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Đặc Điểm Khí Hậu Việt Nam</title>
+    <style>
+        :root {
+            --primary-color: #0D47A1; /* Xanh đậm */
+            --secondary-color: #FFD54F; /* Vàng */
+            --accent-color: #C2185B; /* Hồng đậm */
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --success-color: #2e7d32;
+            --error-color: #c62828;
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-top: 30px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Phần 1: Phân loại (Click to move) */
+        .classification-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .source-box {
+            width: 100%;
+            min-height: 60px;
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px dashed var(--primary-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .target-zones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+
+        .zone {
+            background: #fff8e1;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .zone:hover {
+            background-color: #ffecb3;
+        }
+
+        .zone h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .item-card {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .item-card.selected {
+            background: var(--accent-color);
+            transform: scale(1.1);
+            border: 2px solid white;
+        }
+
+        /* Phần 2: Nối (Grid Layout) */
+        .matching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+            background: #fafafa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background: white;
+        }
+
+        /* Phần 3 & 5: Trắc nghiệm */
+        .quiz-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: #e0e0e0;
+        }
+
+        /* Thông tin học sinh */
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed var(--primary-color);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .input-group input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(13, 71, 161, 0.3);
+        }
+
+        /* Phần 4: Đúng Sai */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tf-table td, .tf-table th {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        
+        .tf-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tf-options {
+            text-align: center !important;
+            width: 80px;
+        }
+
+        /* Controls & Result */
+        .controls {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-reset {
+            background-color: #757575;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            opacity: 0.9;
+        }
+
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .feedback-text {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: var(--accent-color);
+        }
+
+        /* Feedback Styles (Correct/Incorrect) */
+        .correct-border {
+            border: 2px solid var(--success-color) !important;
+            background-color: #e8f5e9 !important;
+        }
+        .incorrect-border {
+            border: 2px solid var(--error-color) !important;
+            background-color: #ffebee !important;
+        }
+        .explanation {
+            color: var(--error-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: block;
+        }
+        .success-text {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.4rem; }
+            .student-info { flex-direction: column; gap: 15px; }
+            .matching-grid { grid-template-columns: 1fr; }
+            .target-zones { grid-template-columns: 1fr; }
+            .btn { width: 100%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Phiếu Học Tập Tương Tác</h1>
+        <p><strong>BÀI 4: ĐẶC ĐIỂM KHÍ HẬU VIỆT NAM – ĐỊA LÍ 8</strong></p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH -->
+    <div class="student-info">
+        <div class="input-group">
+            <label for="student-name">Họ và tên:</label>
+            <input type="text" id="student-name" placeholder="Nhập họ và tên của bạn...">
+        </div>
+        <div class="input-group">
+            <label for="student-class">Lớp:</label>
+            <input type="text" id="student-class" placeholder="Nhập tên lớp...">
+        </div>
+    </div>
+
+    <!-- PHẦN 1 -->
+    <section id="part1">
+        <h2>PHẦN 1: KÉO – THẢ (2.0 điểm)</h2>
+        <p class="instruction">Bấm vào thẻ nội dung rồi bấm vào ô nhóm thích hợp để di chuyển thẻ.</p>
+        
+        <div class="classification-area">
+            <div class="target-zones">
+                <div class="zone" data-group="nhietdoi" onclick="moveToZone(this)">
+                    <h3>TÍNH CHẤT NHIỆT ĐỚI</h3>
+                    <!-- Drop here -->
+                </div>
+                <div class="zone" data-group="am" onclick="moveToZone(this)">
+                    <h3>TÍNH CHẤT ẨM</h3>
+                    <!-- Drop here -->
+                </div>
+                <div class="zone" data-group="giomua" onclick="moveToZone(this)">
+                    <h3>TÍNH CHẤT GIÓ MÙA</h3>
+                    <!-- Drop here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="source-box" id="sourceBox" onclick="moveToZone(this)">
+            <!-- Items -->
+            <div class="item-card" data-id="p1_1" data-correct="nhietdoi" onclick="selectItem(event, this)">Nhiệt độ TB năm trên 20°C</div>
+            <div class="item-card" data-id="p1_2" data-correct="am" onclick="selectItem(event, this)">Lượng mưa 1500–2000 mm</div>
+            <div class="item-card" data-id="p1_3" data-correct="am" onclick="selectItem(event, this)">Độ ẩm trên 80%</div>
+            <div class="item-card" data-id="p1_4" data-correct="giomua" onclick="selectItem(event, this)">Có hai mùa gió rõ rệt</div>
+        </div>
+        <div id="p1-feedback"></div>
+    </section>
+
+    <!-- PHẦN 2 -->
+    <section id="part2">
+        <h2>PHẦN 2: NỐI (2.0 điểm)</h2>
+        <p class="instruction">Chọn đặc điểm tương ứng ở cột bên phải.</p>
+
+        <div class="matching-container">
+            <div class="matching-grid">
+                <div><strong>1. Gió mùa mùa đông</strong></div>
+                <select id="p2_1">
+                    <option value="">-- Chọn --</option>
+                    <option value="A">Nguồn gốc áp cao Xi-bia</option>
+                    <option value="B">Hoạt động tháng 5 – 10</option>
+                    <option value="C">Lạnh ẩm, mưa phùn</option>
+                </select>
+            </div>
+            <div id="p2_1_feedback"></div>
+
+            <div class="matching-grid">
+                <div><strong>2. Gió mùa mùa hạ</strong></div>
+                <select id="p2_2">
+                    <option value="">-- Chọn --</option>
+                    <option value="A">Nguồn gốc áp cao Xi-bia</option>
+                    <option value="B">Hoạt động tháng 5 – 10</option>
+                    <option value="C">Lạnh khô</option>
+                </select>
+            </div>
+            <div id="p2_2_feedback"></div>
+
+            <div class="matching-grid">
+                <div><strong>3. Nửa đầu mùa đông</strong></div>
+                <select id="p2_3">
+                    <option value="">-- Chọn --</option>
+                    <option value="A">Lạnh ẩm, mưa phùn</option>
+                    <option value="B">Mưa lớn</option>
+                    <option value="C">Lạnh khô</option>
+                </select>
+            </div>
+            <div id="p2_3_feedback"></div>
+
+            <div class="matching-grid">
+                <div><strong>4. Nửa sau mùa đông</strong></div>
+                <select id="p2_4">
+                    <option value="">-- Chọn --</option>
+                    <option value="A">Lạnh ẩm, mưa phùn</option>
+                    <option value="B">Nóng khô</option>
+                    <option value="C">Lạnh khô</option>
+                </select>
+            </div>
+            <div id="p2_4_feedback"></div>
+        </div>
+    </section>
+
+    <!-- PHẦN 3 -->
+    <section id="part3">
+        <h2>PHẦN 3: TRẮC NGHIỆM (2.0 điểm)</h2>
+        
+        <div class="quiz-question" id="q3_1_box">
+            <p><strong>Câu 1:</strong> Đặc điểm nào sau đây thể hiện tính chất nhiệt đới?</p>
+            <div class="options">
+                <label><input type="radio" name="p3_1" value="A"> A. Có hai mùa gió</label>
+                <label><input type="radio" name="p3_1" value="B"> B. Nhiệt độ TB năm trên 20°C</label>
+                <label><input type="radio" name="p3_1" value="C"> C. Độ ẩm cao</label>
+                <label><input type="radio" name="p3_1" value="D"> D. Mưa nhiều</label>
+            </div>
+            <div id="p3_1_feedback"></div>
+        </div>
+
+        <div class="quiz-question" id="q3_2_box">
+            <p><strong>Câu 2:</strong> Gió mùa mùa đông có nguồn gốc từ đâu?</p>
+            <div class="options">
+                <label><input type="radio" name="p3_2" value="A"> A. Biển Đông</label>
+                <label><input type="radio" name="p3_2" value="B"> B. Áp cao Bắc Ấn Độ Dương</label>
+                <label><input type="radio" name="p3_2" value="C"> C. Áp cao Xi-bia</label>
+                <label><input type="radio" name="p3_2" value="D"> D. Áp thấp Bắc Bộ</label>
+            </div>
+            <div id="p3_2_feedback"></div>
+        </div>
+    </section>
+
+    <!-- PHẦN 4 -->
+    <section id="part4">
+        <h2>PHẦN 4: ĐÚNG / SAI (2.0 điểm)</h2>
+        <table class="tf-table">
+            <thead>
+                <tr>
+                    <th>Nhận định</th>
+                    <th class="tf-options">Đúng</th>
+                    <th class="tf-options">Sai</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="row_p4_1">
+                    <td>1. Gió mùa mùa hạ hoạt động từ tháng 11 đến tháng 4 năm sau.</td>
+                    <td class="tf-options"><input type="radio" name="p4_1" value="true"></td>
+                    <td class="tf-options"><input type="radio" name="p4_1" value="false"></td>
+                </tr>
+                <tr><td colspan="3" id="p4_1_feedback"></td></tr>
+                
+                <tr id="row_p4_2">
+                    <td>2. Lượng mưa trung bình năm của nước ta từ 1500–2000 mm.</td>
+                    <td class="tf-options"><input type="radio" name="p4_2" value="true"></td>
+                    <td class="tf-options"><input type="radio" name="p4_2" value="false"></td>
+                </tr>
+                <tr><td colspan="3" id="p4_2_feedback"></td></tr>
+
+                <tr id="row_p4_3">
+                    <td>3. Cuối mùa đông, thời tiết nước ta lạnh khô.</td>
+                    <td class="tf-options"><input type="radio" name="p4_3" value="true"></td>
+                    <td class="tf-options"><input type="radio" name="p4_3" value="false"></td>
+                </tr>
+                <tr><td colspan="3" id="p4_3_feedback"></td></tr>
+
+                <tr id="row_p4_4">
+                    <td>4. Gió mùa mùa hạ là nguyên nhân chính gây mưa cho Nam Bộ.</td>
+                    <td class="tf-options"><input type="radio" name="p4_4" value="true"></td>
+                    <td class="tf-options"><input type="radio" name="p4_4" value="false"></td>
+                </tr>
+                <tr><td colspan="3" id="p4_4_feedback"></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- PHẦN 5 -->
+    <section id="part5">
+        <h2>PHẦN 5: TÌNH HUỐNG (2.0 điểm)</h2>
+        <div class="quiz-question" id="q5_1_box">
+            <p><strong>Tình huống:</strong> Vào tháng 6, Duyên hải miền Trung chịu tác động của gió Tây khô nóng, trong khi Tây Nguyên lại có mưa nhiều. Hiện tượng khô nóng ở miền Trung chủ yếu do:</p>
+            <div class="options">
+                <label><input type="radio" name="p5_1" value="A"> A. Do gió mùa mùa đông</label>
+                <label><input type="radio" name="p5_1" value="B"> B. Do hiệu ứng phơn của gió mùa mùa hạ</label>
+                <label><input type="radio" name="p5_1" value="C"> C. Do tín phong bán cầu Bắc</label>
+                <label><input type="radio" name="p5_1" value="D"> D. Do ảnh hưởng của bão</label>
+            </div>
+            <div id="p5_1_feedback"></div>
+        </div>
+    </section>
+
+    <!-- KẾT QUẢ -->
+    <div class="controls">
+        <button class="btn btn-submit" onclick="calculateScore()">CHẤM ĐIỂM</button>
+        <button class="btn btn-reset" onclick="resetQuiz()">LÀM LẠI</button>
+    </div>
+
+    <div id="result-area">
+        <div class="score-display" id="final-score"></div>
+        <div id="correct-count"></div>
+        <div class="feedback-text" id="feedback-msg"></div>
+    </div>
+</div>
+
+<script>
+    // --- PART 1 INTERACTION LOGIC (CLICK TO MOVE) ---
+    let selectedItem = null;
+
+    function selectItem(e, el) {
+        e.stopPropagation(); // Ngăn sự kiện nổi bọt lên container
+        
+        // Nếu click lại cái đang chọn thì bỏ chọn
+        if (selectedItem === el) {
+            el.classList.remove('selected');
+            selectedItem = null;
+            return;
+        }
+
+        // Bỏ chọn cái cũ
+        if (selectedItem) {
+            selectedItem.classList.remove('selected');
+        }
+
+        // Chọn cái mới
+        selectedItem = el;
+        el.classList.add('selected');
+    }
+
+    function moveToZone(targetZone) {
+        if (!selectedItem) return;
+
+        // Nếu targetZone là div cha chứa h3 (zone chính)
+        if (targetZone.classList.contains('zone') || targetZone.classList.contains('source-box')) {
+            targetZone.appendChild(selectedItem);
+            selectedItem.classList.remove('selected');
+            selectedItem = null;
+        }
+    }
+
+    // --- SCORING LOGIC ---
+    const answers = {
+        // Part 2
+        p2_1: "A", // Gió đông -> Xi bia
+        p2_2: "B", // Gió hạ -> T5-10
+        p2_3: "C", // Đầu đông -> Lạnh khô
+        p2_4: "A", // Cuối đông -> Lạnh ẩm
+        // Part 3
+        p3_1: "B", // Nhiệt đới -> >20C
+        p3_2: "C", // Gió đông -> Xi bia
+        // Part 4 (False/True)
+        p4_1: "false", // 11-4 là sai (đó là gió đông)
+        p4_2: "true",
+        p4_3: "false", // Cuối đông lạnh khô là sai (phải là lạnh ẩm)
+        p4_4: "true",
+        // Part 5
+        p5_1: "B"
+    };
+
+    function calculateScore() {
+        let score = 0;
+        let correctCount = 0;
+        let totalQuestions = 0; // Để đếm tổng số ý
+
+        // --- PART 1 (2 điểm, 0.5 điểm/ý) ---
+        const items = document.querySelectorAll('.item-card');
+        let p1_correct = 0;
+        items.forEach(item => {
+            const correctZone = item.getAttribute('data-correct');
+            const parentZone = item.parentElement.getAttribute('data-group');
+            
+            // Xóa màu cũ
+            item.style.backgroundColor = ""; 
+
+            if (parentZone === correctZone) {
+                p1_correct++;
+                score += 0.5;
+                correctCount++;
+                item.style.backgroundColor = "#2e7d32"; // Xanh
+            } else {
+                item.style.backgroundColor = "#c62828"; // Đỏ
+            }
+        });
+        totalQuestions += 4;
+
+        // --- PART 2 (2 điểm, 0.5 điểm/ý) ---
+        for (let i = 1; i <= 4; i++) {
+            const select = document.getElementById(`p2_${i}`);
+            const feedback = document.getElementById(`p2_${i}_feedback`);
+            const val = select.value;
+            
+            select.classList.remove('correct-border', 'incorrect-border');
+            feedback.innerHTML = "";
+
+            if (val === answers[`p2_${i}`]) {
+                score += 0.5;
+                correctCount++;
+                select.classList.add('correct-border');
+            } else {
+                select.classList.add('incorrect-border');
+                // Lấy text của đáp án đúng để hiển thị
+                let correctText = "";
+                Array.from(select.options).forEach(opt => {
+                    if (opt.value === answers[`p2_${i}`]) correctText = opt.text;
+                });
+                feedback.innerHTML = `<span class="explanation">Đáp án đúng: ${correctText}</span>`;
+            }
+        }
+        totalQuestions += 4;
+
+        // --- PART 3 (2 điểm, 1 điểm/câu) ---
+        for (let i = 1; i <= 2; i++) {
+            const name = `p3_${i}`;
+            const radios = document.getElementsByName(name);
+            const box = document.getElementById(`q3_${i}_box`);
+            const feedback = document.getElementById(`p3_${i}_feedback`);
+            let userVal = null;
+
+            box.classList.remove('correct-border', 'incorrect-border');
+            feedback.innerHTML = "";
+
+            for (let r of radios) {
+                if (r.checked) userVal = r.value;
+            }
+
+            if (userVal === answers[name]) {
+                score += 1;
+                correctCount++;
+                box.classList.add('correct-border');
+                feedback.innerHTML = '<span class="success-text">Chính xác!</span>';
+            } else {
+                box.classList.add('incorrect-border');
+                feedback.innerHTML = `<span class="explanation">Đáp án đúng: ${answers[name]}</span>`;
+            }
+        }
+        totalQuestions += 2;
+
+        // --- PART 4 (2 điểm, 0.5 điểm/câu) ---
+        for (let i = 1; i <= 4; i++) {
+            const name = `p4_${i}`;
+            const radios = document.getElementsByName(name);
+            const row = document.getElementById(`row_${name}`);
+            const feedback = document.getElementById(`${name}_feedback`);
+            let userVal = null;
+
+            row.style.backgroundColor = "";
+            feedback.innerHTML = "";
+
+            for (let r of radios) {
+                if (r.checked) userVal = r.value;
+            }
+
+            if (userVal === answers[name]) {
+                score += 0.5;
+                correctCount++;
+                row.style.backgroundColor = "#e8f5e9"; // Light green bg
+            } else {
+                row.style.backgroundColor = "#ffebee"; // Light red bg
+                const txt = answers[name] === "true" ? "Đúng" : "Sai";
+                feedback.innerHTML = `<span class="explanation">Đáp án đúng: ${txt}</span>`;
+            }
+        }
+        totalQuestions += 4;
+
+        // --- PART 5 (2 điểm) ---
+        const p5_radios = document.getElementsByName('p5_1');
+        const p5_box = document.getElementById('q5_1_box');
+        const p5_feedback = document.getElementById('p5_1_feedback');
+        let p5_val = null;
+
+        p5_box.classList.remove('correct-border', 'incorrect-border');
+        p5_feedback.innerHTML = "";
+
+        for (let r of p5_radios) {
+            if (r.checked) p5_val = r.value;
+        }
+
+        if (p5_val === answers.p5_1) {
+            score += 2;
+            correctCount++;
+            p5_box.classList.add('correct-border');
+            p5_feedback.innerHTML = '<span class="success-text">Chính xác!</span>';
+        } else {
+            p5_box.classList.add('incorrect-border');
+            p5_feedback.innerHTML = `<span class="explanation">Đáp án đúng: B. Do hiệu ứng phơn của gió mùa mùa hạ</span>`;
+        }
+        totalQuestions += 1;
+
+        showResult(score, correctCount);
+    }
+
+    function showResult(score, correctCount) {
+        const resultArea = document.getElementById('result-area');
+        const finalScoreEl = document.getElementById('final-score');
+        const countEl = document.getElementById('correct-count');
+        const msgEl = document.getElementById('feedback-msg');
+
+        resultArea.style.display = 'block';
+        
+        // Màu nền kết quả dựa trên điểm
+        if (score >= 9) resultArea.style.backgroundColor = "#dcedc8";
+        else if (score >= 7) resultArea.style.backgroundColor = "#fff9c4";
+        else resultArea.style.backgroundColor = "#ffcdd2";
+
+        finalScoreEl.innerText = `TỔNG ĐIỂM: ${score} / 10`;
+        countEl.innerText = `Số ý đúng: ${correctCount}`;
+
+        let msg = "";
+        if (score >= 9) msg = "Xuất sắc! Bạn nắm rất vững kiến thức.";
+        else if (score >= 7) msg = "Tốt! Bạn đã hiểu bài khá kỹ.";
+        else if (score >= 5) msg = "Cần luyện thêm! Hãy xem lại các câu sai nhé.";
+        else msg = "Xem lại bài nhé! Đừng nản lòng, hãy thử lại.";
+        
+        msgEl.innerText = msg;
+
+        // Scroll to result
+        resultArea.scrollIntoView({behavior: "smooth"});
+    }
+
+    function resetQuiz() {
+        // 0. Reset thông tin học sinh
+        document.getElementById('student-name').value = '';
+        document.getElementById('student-class').value = '';
+
+        // 1. Reset Part 1 (Move items back to source)
+        const sourceBox = document.getElementById('sourceBox');
+        const items = document.querySelectorAll('.item-card');
+        items.forEach(item => {
+            sourceBox.appendChild(item);
+            item.style.backgroundColor = ""; // Reset color (remove green/red)
+            item.classList.remove('selected');
+        });
+
+        // 2. Reset Part 2 (Selects)
+        const selects = document.querySelectorAll('select');
+        selects.forEach(s => {
+            s.selectedIndex = 0;
+            s.classList.remove('correct-border', 'incorrect-border');
+            const fb = document.getElementById(`${s.id}_feedback`);
+            if (fb) fb.innerHTML = "";
+        });
+
+        // 3. Reset Part 3, 4, 5 (Radios & Checkboxes)
+        const inputs = document.querySelectorAll('input[type="radio"]');
+        inputs.forEach(i => i.checked = false);
+
+        // 4. Remove Feedback Styles/Text
+        const questions = document.querySelectorAll('.quiz-question');
+        questions.forEach(q => q.classList.remove('correct-border', 'incorrect-border'));
+        
+        const feedbacks = document.querySelectorAll('[id$="_feedback"]');
+        feedbacks.forEach(f => f.innerHTML = "");
+
+        const rows = document.querySelectorAll('.tf-table tr');
+        rows.forEach(r => r.style.backgroundColor = "");
+
+        // 5. Hide Result Area
+        document.getElementById('result-area').style.display = 'none';
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
